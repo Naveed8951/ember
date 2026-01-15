@@ -8,7 +8,7 @@ const badTags = ['A', 'BODY', 'LINK', 'IMG', 'IFRAME', 'BASE', 'FORM'];
 
 const badTagsForDataURI = ['EMBED'];
 
-const badAttributes = ['href', 'src', 'background', 'action'];
+const badAttributes = ['href', 'xlink:href', 'src', 'background', 'action'];
 
 const badAttributesForDataURI = ['src'];
 
@@ -17,6 +17,10 @@ function has(array: Array<string>, item: string): boolean {
 }
 
 function checkURI(tagName: Nullable<string>, attribute: string): boolean {
+  if (attribute === 'xlink:href') {
+    return true;
+  }
+
   return (tagName === null || has(badTags, tagName)) && has(badAttributes, attribute);
 }
 
